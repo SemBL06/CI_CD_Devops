@@ -1,23 +1,21 @@
 const http = require("node:http");
 
-/*
 function readJson(req) {
   return new Promise((resolve, reject) => {
-    let body = '';
-    req.on('data', (chunk) => {
+    let body = "";
+    req.on("data", (chunk) => {
       body += chunk;
     });
-    req.on('end', () => {
+    req.on("end", () => {
       try {
         resolve(body ? JSON.parse(body) : {});
       } catch (err) {
         reject(err);
       }
     });
-    req.on('error', reject);
+    req.on("error", reject);
   });
 }
-*/
 
 function send(res, status, data) {
   res.writeHead(status, { "Content-Type": "application/json" });
